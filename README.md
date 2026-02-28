@@ -1,16 +1,164 @@
-# React + Vite
+# 📝 Dashboard Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Halo! 👋  
+Ini adalah project Dashboard Todo yang saya buat menggunakan React dan Redux sebagai bagian dari latihan state management dan asynchronous data handling.
 
-Currently, two official plugins are available:
+Aplikasi ini mengambil data dari API eksternal, lalu memungkinkan user untuk menambahkan, menghapus, dan mengubah status todo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Project ini juga sudah menggunakan redux-thunk untuk menangani proses async dan sudah dideploy ke Vercel.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Live Demo
 
-## Expanding the ESLint configuration
+🔗 https://todos-react-advanced.vercel.app
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🎯 Fitur Utama
+
+- Mengambil dan menampilkan data todo dari API eksternal
+- Menambahkan todo baru
+- Menghapus todo
+- Mengubah status todo (complete / incomplete)
+- Menampilkan loading state dan error handling
+- Menggunakan Redux untuk pengelolaan state global
+- Menggunakan redux-thunk untuk operasi asynchronous
+- Menggunakan Semantic HTML
+- Tampilan responsif dan mengikuti prinsip UX sederhana
+- Deployment menggunakan Vercel
+
+---
+
+## 🛠 Teknologi yang Digunakan
+
+- React
+- Redux
+- Redux-Thunk
+- Tailwind CSS
+- JSONPlaceholder API
+- Vercel
+
+---
+
+## 🌐 API yang Digunakan
+
+Data todo diambil dari:
+
+https://jsonplaceholder.typicode.com/todos
+
+---
+
+# 🧠 Penjelasan Arsitektur
+
+Project ini menggunakan pola arsitektur berbasis Redux dengan pemisahan yang jelas antara:
+
+- Component (UI)
+- Action
+- Reducer
+- Store
+
+Struktur folder dibuat modular agar mudah dikembangkan dan dipahami.
+
+```
+src/
+ ├── components/
+ │    ├── TodoList.jsx
+ │    ├── TodoItem.jsx
+ ├── redux/
+ │    ├── actions/
+ │    │    └── todoAction.js
+ │    ├── reducers/
+ │    │    ├── todoReducer.js
+ │    │    └── rootReducer.js
+ │    └── store.js
+ ├── assets/
+ └── App.js
+```
+
+Dengan struktur ini, logic dan tampilan dipisahkan agar lebih scalable dan maintainable.
+
+---
+
+# 🔄 Penjelasan Alur Redux (Redux Flow)
+
+Alur kerja Redux di project ini:
+
+1. Component melakukan dispatch action  
+2. Action dikirim ke reducer  
+3. Reducer memproses perubahan state  
+4. Store menyimpan state terbaru  
+5. Component otomatis re-render sesuai state baru  
+
+Contoh alur saat fetch data:
+
+ComponentDidMount → dispatch(fetchTodos) →  
+redux-thunk menjalankan async fetch →  
+dispatch(FETCH_TODOS_SUCCESS) →  
+reducer update state →  
+UI menampilkan data
+
+---
+
+# ❓ Kenapa Menggunakan Redux-Thunk?
+
+Saya menggunakan redux-thunk karena:
+
+- Fetch data dari API bersifat asynchronous
+- Redux secara default hanya menerima action object biasa
+- Thunk memungkinkan action berupa function
+- Memudahkan pengelolaan loading dan error state
+
+Dengan thunk, saya bisa melakukan:
+
+```
+dispatch(FETCH_TODOS_REQUEST)
+fetch API
+dispatch(FETCH_TODOS_SUCCESS)
+```
+
+Semua tetap dalam satu alur Redux yang terkontrol.
+
+---
+
+# ⚙️ Cara Menjalankan Project
+
+1. Clone repository
+
+```
+git clone https://github.com/username/nama-repository.git
+```
+
+2. Install dependency
+
+```
+npm install
+```
+
+3. Jalankan project
+
+```
+npm run dev
+```
+
+---
+
+# 📦 Deployment
+
+Project ini sudah berhasil dideploy menggunakan Vercel.
+
+---
+
+# 📌 Insight Pribadi
+
+Melalui project ini saya jadi lebih memahami:
+
+- Konsep global state management
+- Perbedaan local state dan global state
+- Cara menangani asynchronous flow di Redux
+- Pentingnya struktur folder yang rapi
+- Pentingnya semantic HTML dan UX sederhana
+
+Project ini menjadi salah satu milestone saya dalam belajar React dan Redux.
+
+---
